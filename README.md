@@ -1,3 +1,57 @@
+# Project Notes </br>
+<p>Creating a FastAPI calculator with user login and BREAD routes</p>
+
+<a href="https://github.com/jstrong8026/assignment12"><strong>GitHub: Assignment 12</strong></a>
+</br></br>
+
+<a href="https://hub.docker.com/repository/docker/jstrong8026/601_module12/general"><strong>DockerHub: Assignment 12</strong></a>
+</br></br>
+
+
+# How to test locally with Pytest:</br>
+<ul>
+<li>Ensure docker desktop is running on your local machine</li>
+<li>In vscode, enter the command <i>docker compose up -d</i> </li>
+<li>Run <i>DATABASE_URL=postgresql://postgres:postgres@localhost:5432/fastapi_test_db pytest</i>
+<ul>
+ <li>You need to specify a unique database URL for Pytest as it will delete the database when it's done.</li>
+</ul>
+</li>
+</ul>
+
+# How to test locally using OpenAPI:</br>
+<ul>
+<li>Ensure docker desktop is running on your local machine</li>
+<li>In vscode, run the command <i>docker compose up</i></li>
+<li>Open a browser and navigate to <a href="http://localhost:8000/docs">http://localhost:8000/docs</a></li>
+<li>Expand the /auth/register field and click the 'Try it out' button</li>
+<li>Create a new user (or utilize the pre-populated example)</li>
+<li>Now click Authorize in the upper-right corner and log in with the newly created user</li>
+</ul>
+
+## API Endpoints
+
+| Method | Path | Description | Login required? |
+|--------|------|-------------|-----------------|
+| GET | `/health` | Health check, returns `{"status": "ok"}` | No |
+| POST | `/auth/register` | Register a new user | No |
+| POST | `/auth/login` | Log in with JSON, returns access + refresh tokens | No |
+| POST | `/auth/token` | Log in with form data (used by the Swagger **Authorize** button) | No |
+| GET | `/calculations` | **Browse**: list all of your calculations | Yes |
+| GET | `/calculations/{id}` | **Read**: get one calculation by id | Yes |
+| PUT | `/calculations/{id}` | **Edit**: update a calculation's inputs | Yes |
+| POST | `/calculations` | **Add**: create a new calculation | Yes |
+| DELETE | `/calculations/{id}` | **Delete**: remove a calculation | Yes |
+
+
+# Reflection </br>
+<p>Separate reflection document submitted, but key takeaway:</br>
+<ul>
+  <li>This was my first experience with creating user logins and doing everything through API. I don't feel like I have mastered the technique, but I am much more familiar with it after this assignment.</li>
+   <li>It was very useful to dive into the different responses (200, 400, 404, etc.). I was familiar with some through my work, but this assignment gave me a chance to really deep-dive into when they come up and how to better troubleshoot them.</li>
+</ul>   
+</p>
+
 # 📦 Project Setup
 
 ---
